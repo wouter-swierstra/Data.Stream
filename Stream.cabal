@@ -1,3 +1,4 @@
+Cabal-Version:          >= 1.6
 Name:                   Stream
 Version:                0.5
 License:                BSD3
@@ -18,9 +19,11 @@ Description:            This package implements functions, analogous
                         You may also want to check out the 'streams' package that
                         provides more comprehensive functionality.
 Category:               Data
-Build-Depends:          base < 5, QuickCheck >= 2.0, lazysmallcheck >= 0.3
 Build-Type:		Simple
-Exposed-modules:        Data.Stream
+
+Library
+  Build-Depends:        base < 5, QuickCheck >= 2.0, lazysmallcheck >= 0.3
+  Exposed-modules:      Data.Stream
 
 source-repository head
   type: git
