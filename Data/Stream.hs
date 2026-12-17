@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 -- | Streams are infinite lists. Most operations on streams are
 -- completely analogous to the definition in Data.List.
 --
@@ -102,7 +103,9 @@ instance Applicative Stream where
   (<*>) = zipWith ($)
 
 instance Monad Stream where
+#if !MIN_VERSION_base(4,8,0)
   return = repeat
+#endif
   xs >>= f = join (fmap f xs)
     where
       join :: Stream (Stream a) -> Stream a
